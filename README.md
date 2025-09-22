@@ -172,6 +172,7 @@ If you want to dig into the code, you'll have to consider the **base** structure
     <td>io_dir_input/user_params</td>
     <td>Store parameters (kind of instructions), that must be edited by the user; <i>e.g. indicate which song file lyrics to reproduce.</i></td>
 </tr>
+<tr>
     <td>File</td>
     <td>io_dir_input/user_params/py3-song_lyrics_terminal_console_display-v250811_prod-input_user_params.csv</td>
     <td>Variables to be used by script, but provided by the user, listed in <code>.csv</code> file, with an specific format. <b>User is required to ONLY MODIFY VALUES OF THE VARIABLES, not to add nor delete any variable listed in this file</b>; <i>e.g. user to indicate the filename of which song file lyrics to reproduce</i>.</td>
