@@ -1,6 +1,26 @@
 #  Code that ALWAYS get executed; either main, or imported as module from other script.
 # print(__name__)
 
+# #  LIBRARIES / PACKAGES MANUAL INSTALLATION, if not using devcontainers in VS Code, but single '.py' file stand-alone running.
+# #  - NOTE: to manually run in a terminal:
+# sudo apt update && sudo apt -y upgrade && sudo apt autoremove   #  Update distro.
+# pip install --upgrade pip setuptools                            #  Keep pip, and complement updated: 'https://simpleaudio.readthedocs.io/en/latest/installation.html#installation', 'https://stackoverflow.com/questions/41216875/what-is-the-purpose-of-python-setuptools/41217568#41217568'.
+# # pip install os                                                #  Usually built-in module within python; i.e. if so, no need to '$pip install ...'.
+# pip install rich==14.1.0                                        #  See 'rich[jupyter]' comment.
+# # pip install rich[jupyter]                                     #  Install this, if intended to use rich with Jupyter: 'https://rich.readthedocs.io/en/stable/introduction.html#installation'.
+# # pip install warnings                                          #  Usually built-in module within python; i.e. if so, no need to '$pip install ...'.
+# # pip install glob                                              #  Usually built-in module within python; i.e. if so, no need to '$pip install ...'.
+# # pip install re                                                #  Usually built-in module within python; i.e. if so, no need to '$pip install ...'.
+# pip install PyYAML==6.0.2
+# # pip install json
+# # pip install datetime==5.5                                     #  Usually built-in module within python; i.e. if so, no need to '$pip install ...'.
+# # pip install zoneinfo                                          #  Usually built-in module within python; i.e. if so, no need to '$pip install ...'.
+# pip install pandas==2.3.2
+# # pip install numpy==2.3.3                                      #  If pandas is installe, it comes installed with it.
+# # pip install copy                                              #  Usually built-in module within python; i.e. if so, no need to '$pip install ...'.
+# # pip install sys                                               #  Usually built-in module within python; i.e. if so, no need to '$pip install ...'.
+# # pip install time                                              #  Usually built-in module within python; i.e. if so, no need to '$pip install ...'.
+
 #  LIBRARIES / PACKAGES IMPORTS.
 
 import os                                   #  To work with directories.
@@ -492,7 +512,7 @@ def main():
     UDFLoadVariablesToGlobals(yaml_variables_dictionary)
 
     #  Set execution timezone.
-    _TIME_ZONE = zoneinfo.ZoneInfo(_USER_GEOGRAPHIC_TIMEZONE)
+    _TIME_ZONE = zoneinfo.ZoneInfo(_USER_GEOGRAPHIC_TIMEZONE) # pyright: ignore[reportUndefinedVariable]
 
     #  [INITIALIZATION] INPUT: USER PARAMETERS FILE(S) LOAD.
 
@@ -516,7 +536,7 @@ def main():
     #  [OP01] Using list comprehension: 'https://stackoverflow.com/questions/25082410/apply-function-to-each-element-of-a-list/25082458#25082458', 'https://ellibrodepython.com/list-comprehension-python', 'https://www.geeksforgeeks.org/python/apply-function-to-each-element-of-a-list-python/'.
     input_user_files_filenames = [os.path.basename(input_user_files_filepath) for input_user_files_filepath in input_user_files_filepaths_relative_to_home]
     #  Throws an AssertionError, if no path found.
-    assert user_song_lines_file in input_user_files_filenames, f"[ERROR] Input file called '{user_song_lines_file}', provided by user in '{input_user_parameters_filepaths_relative_to_home[0]}', should exist in order for current script to run properly."
+    assert user_song_lines_file in input_user_files_filenames, f"[ERROR] Input file called '{user_song_lines_file}', provided by user in '{input_user_parameters_filepaths_relative_to_home[0]}', should exist in order for current script to run properly." # pyright: ignore[reportUndefinedVariable]
     #
     # #  [OP02] Using filtering with lambda functions in lists: 'https://labex.io/tutorials/python-how-to-filter-list-with-conditions-419442'.
     # input_user_files_filename_list = list(filter(
@@ -532,7 +552,7 @@ def main():
 
     #  Gets filepaths of song lines file, defined by user in variable 'user_song_lines_file'.
     song_lines_csv_filepaths = list(filter(
-            lambda x : os.path.basename(x) == user_song_lines_file,
+            lambda x : os.path.basename(x) == user_song_lines_file, # pyright: ignore[reportUndefinedVariable]
             input_user_files_filepaths_relative_to_home
         )
     )
@@ -548,13 +568,13 @@ def main():
     
     #  Delay message popup before starting song lines typewriter.
     #  - Backwards iteration: 'https://www.geeksforgeeks.org/python/backward-iteration-in-python/', 'https://docs.python.org/3/library/functions.html#func-range'.
-    for i in range(_TIME_DELAY_FOR_START_OF_SONG_LINES_TYPEWRITER, 0, -1):
-        if ((i == (_TIME_DELAY_FOR_START_OF_SONG_LINES_TYPEWRITER)) or (i == 5) or (i == 3) or (i == 2) or (i == 1)): {
+    for i in range(_TIME_DELAY_FOR_START_OF_SONG_LINES_TYPEWRITER, 0, -1): # pyright: ignore[reportUndefinedVariable]
+        if ((i == (_TIME_DELAY_FOR_START_OF_SONG_LINES_TYPEWRITER)) or (i == 5) or (i == 3) or (i == 2) or (i == 1)): { # pyright: ignore[reportUndefinedVariable]
             print(f"Song lyrics will start to roll in {i} seconds...")
         }
         sleep(1)
     
-    UDFSongLinesTypewriter(song_lines_list, _INTERVAL_FOR_CLEARING_OUTPUT_AFTER_REGULAR_LINES)
+    UDFSongLinesTypewriter(song_lines_list, _INTERVAL_FOR_CLEARING_OUTPUT_AFTER_REGULAR_LINES) # pyright: ignore[reportUndefinedVariable]
 
     UDFClearOutput()        #  Clear screen.
 
