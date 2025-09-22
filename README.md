@@ -101,22 +101,33 @@ Proper credits go to TikTok's user <a href="https://www.tiktok.com/@pyatsplusom"
 
 # 👩‍💻 Code Execution.
 
-You can try and run the code **straigth out-of-the-box** by cloning this repo. and running the top-level python file; e.g. `py3-song_lyrics_terminal_console_display-v250811_prod.py`. It will reproduce the lyrics of the example **'The Black Eyed Peas - Rock That Body'**.
+You can try and run the code **straigth out-of-the-box**\* by cloning this repo. and running the top-level python file; e.g. [`py3-song_lyrics_terminal_console_display-v250811_prod.py`](./py3-song_lyrics_terminal_console_display-v250811_prod.py). It will reproduce the lyrics of the example **'The Black Eyed Peas - Rock That Body'**.
 
 - URL of song, for reference: '<https://www.youtube.com/watch?v=nmnjL26OBcY>'.
 - URL of source for song lyrics, with timestamps: '<https://www.lyricsify.com/lyrics/black-eyed-peas/rock-that-body>'.
 
-> [!IMPORTANT]
-> There is only 1 adjustment you probably will require that is to install the appropiate Python libraries, using the `pip` command (even if you run the project through 'dev container's in VS Code; **sorry 🙏 I'm still learning how to properly set-up a 'dev container' by installing packages.**).
+> [!NOTE]
+> \*Assuming you have experience using VS Code's devcontainers. Otherwise, you will require to do the additional step of installing the appropiate packages / libraries.
 
-**HOW TO INSTALL A PYTHON PACKAGE / LIBRARY.**
+## Using devcontainers.
 
-- Within a console / terminal / CLI: `pip install PyYAML`.
-- Within a Jupyter Notebook: `%pip install PyYAML`.
+1. Execute the top-level python file; e.g. open [`py3-song_lyrics_terminal_console_display-v250811_prod.py`](./py3-song_lyrics_terminal_console_display-v250811_prod.py) > Righ-click > 'Run Python' > 'Run Python File in Terminal'.
 
-**You can review the list of packages / libraries to install in the section `#  LIBRARIES / PACKAGES IMPORTS`, inside the python file; e.g. `py3-song_lyrics_terminal_console_display-v250811_prod.py`.**
+## Running Script on Standalone Environment.
 
-<img src="./rsrcs/media/img-python_file_imports_section.png" width="900" />
+1. Install python packages / libraries.
+
+    - Within a console / terminal / CLI: e.g. `pip install PyYAML`.
+    - Within a Jupyter Notebook: e.g. `%pip install PyYAML`.
+
+    You can review the list of packages / libraries to install in the section `#  LIBRARIES / PACKAGES IMPORTS.` inside the python file [`py3-song_lyrics_terminal_console_display-v250811_prod.py`](./py3-song_lyrics_terminal_console_display-v250811_prod.py).
+
+    <img src="./rsrcs/media/img-python_file_imports_section.png" width="900" />
+
+    > [!NOTE]
+    > In the python file, the section **before** called '`#  LIBRARIES / PACKAGES MANUAL INSTALLATION, if not using devcontainers in VS Code, but single '.py' file stand-alone running.`', corresponds to a suggestion on commands to follow to properly install packages required. **You can use it as guide**.
+
+2. Execute the top-level python file, [just like when using devcontainers](#using-devcontainers).
 
 # 🔨 Code Development.
 
@@ -183,7 +194,7 @@ If you want to dig into the code, you'll have to consider the **base** structure
 
 List of ideas to consider for new features:
 
-- **[Specific to devcontainers]**: implement proper packages / libraries installation in a 'dev container', through the `devontainer.json` file.
+- [✅ IMPLEMENTED, on 2025.09.22] **[Specific to devcontainers]**: implement proper packages / libraries installation in a 'dev container', through the `devontainer.json` file.
 - Pull song lyrics from web portals with LRC files (e.g. '<https://www.lyricsify.com/lyrics/black-eyed-peas/rock-that-body>'), either via a provided API, or web scrapping.
 - Process LRC files to create list of tuples used as input, instead of **manually** creating and saving them as CSV files; e.g. `song_lines-black_eyed_peas-rock_that_body.csv`.
 - If it's available a copy of the song, locally in the computer, include launching song's playing, **coordinated in time** with the typewriter function.
